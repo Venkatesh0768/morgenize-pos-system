@@ -47,7 +47,7 @@ const tableColumns = [
 ]
 
 export default function InventoryPage() {
-    const renderCell = (key: string, value: any) => {
+    const renderCell = (key: string, value: unknown) => {
         if (key === "status") {
             const isLow = value === "Low Stock"
             return (
@@ -56,7 +56,7 @@ export default function InventoryPage() {
                     : "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
                     }`}>
                     {isLow && <AlertTriangle className="w-3 h-3 mr-1" />}
-                    {value}
+                    {String(value)}
                 </span>
             )
         }
@@ -68,7 +68,7 @@ export default function InventoryPage() {
                 </div>
             )
         }
-        return <span className="text-muted-foreground">{value}</span>
+        return <span className="text-muted-foreground">{String(value)}</span>
     }
 
     return (

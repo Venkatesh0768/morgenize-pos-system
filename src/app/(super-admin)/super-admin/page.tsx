@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Store, ShoppingCart, TrendingUp, Users, Plus, Bell } from "lucide-react"
+import { Store, TrendingUp, Users, Plus, Bell } from "lucide-react"
 import { StatCard } from "@/components/admin/stat-card-modern"
 import { DataTable } from "@/components/admin/data-table"
 import { CreateStoreModal } from "@/components/super-admin/create-store-modal"
@@ -47,15 +47,15 @@ const tableColumns = [
 export default function SuperAdminDashboard() {
     const [isModalOpen, setIsModalOpen] = useState(false)
 
-    const renderCell = (key: string, value: any) => {
+    const renderCell = (key: string, value: unknown) => {
         if (key === "status") {
             return (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                    {value}
+                    {String(value)}
                 </span>
             )
         }
-        return <span className="text-muted-foreground">{value}</span>
+        return <span className="text-muted-foreground">{String(value)}</span>
     }
 
     return (
@@ -67,7 +67,7 @@ export default function SuperAdminDashboard() {
                         <div>
                             <h1 className="text-2xl font-bold text-foreground">Performance Dashboard</h1>
                             <p className="text-sm text-muted-foreground mt-1">
-                                Welcome back, here's what's happening at your stores today.
+                                Welcome back, here&apos;s what&apos;s happening at your stores today.
                             </p>
                         </div>
                         <Button className="bg-teal-600 hover:bg-teal-700 text-white gap-2">

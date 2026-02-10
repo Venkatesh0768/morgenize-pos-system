@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useState } from "react"
 
 type Theme = "light" | "dark"
 
@@ -12,24 +12,17 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+function getInitialTheme(): Theme {
+    if (typeof window === "undefined") {
+        return "light"
+    }
+
+    const stored = localStorage.getItem("theme")
+    return stored === "dark" ? "dark" : "light"
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>("light")
-    const [mounted, setMounted] = useState(false)
-
-    useEffect(() => {
-        setMounted(true)
-        // Check localStorage first, then system preference
-        const stored = localStorage.getItem("theme") as Theme | null
-
-        if (stored) {
-            setThemeState(stored)
-            document.documentElement.classList.toggle("dark", stored === "dark")
-        } else {
-            // Default to light theme
-            setThemeState("light")
-            document.documentElement.classList.remove("dark")
-        }
-    }, [])
+    const [theme, setThemeState] = useState<Theme>(getInitialTheme)
 
     const setTheme = (newTheme: Theme) => {
         setThemeState(newTheme)

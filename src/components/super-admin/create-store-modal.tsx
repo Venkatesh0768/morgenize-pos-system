@@ -46,9 +46,9 @@ export function CreateStoreModal({ isOpen, onClose }: CreateStoreModalProps) {
             onClose()
             // Refresh the page to show new store
             window.location.reload()
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error(error)
-            toast.error(error.message || "An error occurred")
+            toast.error(error instanceof Error ? error.message : "An error occurred")
         } finally {
             setLoading(false)
         }

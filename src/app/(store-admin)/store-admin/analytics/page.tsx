@@ -11,7 +11,7 @@ export default function AnalyticsPage() {
                 <div className="px-8 py-6">
                     <h1 className="text-2xl font-bold text-foreground">Analytics & Reports</h1>
                     <p className="text-sm text-muted-foreground mt-1">
-                        Track your store's performance and insights.
+                        Track your store&apos;s performance and insights.
                     </p>
                 </div>
             </div>

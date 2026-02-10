@@ -78,9 +78,10 @@ export async function POST(request: NextRequest) {
       store,
       admin: { id: newUser.user.id, email: adminEmail },
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Create store error:", error)
-    return NextResponse.json({ error: error.message || "Internal server error" }, { status: 500 })
+    const message = error instanceof Error ? error.message : "Internal server error"
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }
 

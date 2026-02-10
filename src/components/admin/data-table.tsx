@@ -9,10 +9,10 @@ interface DataTableProps {
         label: string
         className?: string
     }[]
-    data: Record<string, any>[]
+    data: Record<string, unknown>[]
     emptyMessage?: string
-    onRowClick?: (row: Record<string, any>) => void
-    renderCell?: (key: string, value: any, row: Record<string, any>) => ReactNode
+    onRowClick?: (row: Record<string, unknown>) => void
+    renderCell?: (key: string, value: unknown, row: Record<string, unknown>) => ReactNode
     className?: string
 }
 
@@ -70,7 +70,7 @@ export function DataTable({
                                         >
                                             {renderCell
                                                 ? renderCell(column.key, row[column.key], row)
-                                                : row[column.key]}
+                                                : String(row[column.key] ?? "")}
                                         </td>
                                     ))}
                                 </tr>
