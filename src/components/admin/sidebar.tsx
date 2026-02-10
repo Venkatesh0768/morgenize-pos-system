@@ -48,7 +48,7 @@ export function Sidebar({
         }
     }
 
-    const SidebarContent = () => (
+    const sidebarContent = (
         <>
             {/* Brand Header */}
             <div className="p-6 border-b border-border">
@@ -194,7 +194,7 @@ export function Sidebar({
                 "lg:translate-x-0 transition-transform duration-300",
                 isMobileMenuOpen ? "fixed translate-x-0" : "fixed -translate-x-full lg:relative"
             )}>
-                <SidebarContent />
+                {sidebarContent}
             </aside>
         </>
     )

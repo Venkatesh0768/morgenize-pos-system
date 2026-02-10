@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Settings as SettingsIcon, Save, Bell, Lock, Shield } from "lucide-react"
+import { Save, Bell, Lock, Shield } from "lucide-react"
 
 export default function SuperAdminSettingsPage() {
     return (

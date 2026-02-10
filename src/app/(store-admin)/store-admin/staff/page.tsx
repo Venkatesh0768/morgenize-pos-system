@@ -47,7 +47,7 @@ const tableColumns = [
 ]
 
 export default function StaffPage() {
-    const renderCell = (key: string, value: any) => {
+    const renderCell = (key: string, value: unknown) => {
         if (key === "status") {
             const statusColors: Record<string, string> = {
                 "Active": "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
@@ -55,8 +55,8 @@ export default function StaffPage() {
                 "Offline": "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400",
             }
             return (
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${statusColors[value] || statusColors["Offline"]}`}>
-                    {value}
+                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${statusColors[String(value)] || statusColors["Offline"]}`}>
+                    {String(value)}
                 </span>
             )
         }
@@ -68,7 +68,7 @@ export default function StaffPage() {
                 </div>
             )
         }
-        return <span className="text-muted-foreground">{value}</span>
+        return <span className="text-muted-foreground">{String(value)}</span>
     }
 
     return (

@@ -52,11 +52,11 @@ const tableColumns = [
 export default function SuperAdminStoresPage() {
     const [isModalOpen, setIsModalOpen] = useState(false)
 
-    const renderCell = (key: string, value: any) => {
+    const renderCell = (key: string, value: unknown) => {
         if (key === "status") {
             return (
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                    {value}
+                    {String(value)}
                 </span>
             )
         }
@@ -68,7 +68,7 @@ export default function SuperAdminStoresPage() {
                 </div>
             )
         }
-        return <span className="text-muted-foreground">{value}</span>
+        return <span className="text-muted-foreground">{String(value)}</span>
     }
 
     return (
